@@ -110,8 +110,62 @@ function updateConstruction(){let selected=document.querySelector('input[name="c
 document.querySelectorAll('input[name="construction"]').forEach(x=>x.addEventListener("change",updateConstruction));
 function formObject(form){return Object.fromEntries(new FormData(form).entries())}
 function formatBrief(data,title){let lines=[`LAANIV — ${title}`,""];for(const [k,v] of Object.entries(data)){if(v&&k!=="consent")lines.push(`${k.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase())}: ${v}`)}return lines.join("\n")}
-// Enquiry forms submit directly to the configured email form endpoint.
-// Native browser validation is retained; no WhatsApp redirect is used.
+// Laaniv enquiry forms: save submissions to a Google Sheet via Google Apps Script.
+// Replace the placeholder below with the deployed Apps Script Web App URL.
+const LAANIV_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwlkvGgXuWY1wRFM-3HZ7Qy5IcFHBnnd0BS63W1QF3O60YEEbwV-TH3MAjcJGl3Z7MvnA/exec";
+
+async function submitLaanivEnquiry(form, title, statusId) {
+  const status = document.getElementById(statusId);
+  if (!form.reportValidity()) return;
+  if (!LAANIV_SHEETS_WEB_APP_URL.startsWith("https://script.google.com/macros/s/")) {
+    if (status) status.textContent = "The enquiry form is not connected yet. Please contact Laaniv at info.laaniv@gmail.com.";
+    return;
+  }
+
+  const submitButton = form.querySelector('button[type="submit"]');
+  const originalText = submitButton ? submitButton.textContent : "Submit Enquiry";
+  if (submitButton) { submitButton.disabled = true; submitButton.textContent = "Submitting…"; }
+  if (status) status.textContent = "Submitting your enquiry…";
+
+  const fields = {};
+  for (const [key, value] of new FormData(form).entries()) {
+    if (key === "consent" || key === "attachment") continue;
+    if (typeof value === "string" && value.trim()) fields[key] = value.trim();
+  }
+  const fileInput = form.querySelector('input[type="file"]');
+  if (fileInput && fileInput.files && fileInput.files.length) fields.reference_file_name = fileInput.files[0].name;
+
+  const payload = {
+    source: title,
+    submitted_at: new Date().toISOString(),
+    page_url: window.location.href,
+    fields
+  };
+
+  try {
+    // Apps Script accepts a simple text/plain POST; no CORS preflight is triggered.
+    // no-cors returns an opaque response, so the browser cannot read the script's response body.
+    await fetch(LAANIV_SHEETS_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    form.reset();
+    if (status) status.textContent = "Thank you. Your enquiry has been submitted to Laaniv. Our team will review it and get back to you.";
+  } catch (error) {
+    if (status) status.textContent = "We could not submit your enquiry. Please email info.laaniv@gmail.com or call +91 8090236055.";
+  } finally {
+    if (submitButton) { submitButton.disabled = false; submitButton.textContent = originalText; }
+  }
+}
+
+const bespokeForm = document.getElementById("bespokeForm");
+if (bespokeForm) bespokeForm.addEventListener("submit", e => { e.preventDefault(); submitLaanivEnquiry(bespokeForm, "Bespoke Rug Enquiry", "bespokeStatus"); });
+const contactForm = document.getElementById("contactForm");
+if (contactForm) contactForm.addEventListener("submit", e => { e.preventDefault(); submitLaanivEnquiry(contactForm, "Website Contact Enquiry", "contactStatus"); });
+const requirementForm = document.getElementById("requirementForm");
+if (requirementForm) requirementForm.addEventListener("submit", e => { e.preventDefault(); submitLaanivEnquiry(requirementForm, "Product Enquiry", "requirementStatus"); });
 
 
 // Compact Discover menu: works with mouse, keyboard and touch.

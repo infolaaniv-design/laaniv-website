@@ -1,0 +1,48 @@
+LAANIV — GOOGLE SHEETS ENQUIRY SETUP
+
+WHAT THIS DOES
+- Bespoke Studio, Contact Us and Product Enquiry forms submit with one click.
+- Each submission is added as a new row in your Google Sheet.
+- No WhatsApp hand-off or FormSubmit service is required.
+- The actual reference file is not uploaded; only its filename is recorded. Customers should email reference files separately to info.laaniv@gmail.com.
+
+PART A — CREATE THE GOOGLE SHEET
+1. Sign in to the Google account where you want to receive/manage enquiries.
+2. Create a blank Google Sheet named: Laaniv Website Enquiries.
+3. Copy the spreadsheet ID from its URL. It is the text between /d/ and /edit.
+
+PART B — ADD THE APPS SCRIPT
+1. In the Sheet, choose Extensions > Apps Script.
+2. Replace the editor contents with the full contents of Google_Apps_Script.gs.
+3. Replace PASTE_YOUR_GOOGLE_SHEET_ID_HERE with the spreadsheet ID copied above.
+4. Save the project, for example as Laaniv Enquiry Collector.
+
+PART C — DEPLOY THE WEB APP
+1. Click Deploy > New deployment.
+2. Select the gear/type menu and choose Web app.
+3. Description: Laaniv website enquiry endpoint.
+4. Execute as: Me.
+5. Who has access: Anyone.
+6. Click Deploy and complete Google's authorisation prompts.
+7. Copy the Web app URL. It should begin https://script.google.com/macros/s/ and end /exec.
+
+PART D — CONNECT THE WEBSITE
+1. The deployed /exec URL is already configured in script.js. No further URL editing is needed.
+
+PART E — UPDATE GITHUB
+1. Replace index.html and script.js in your local laaniv-website repository with the files in this package.
+2. Keep the existing assets folder and styles.css unchanged.
+3. In GitHub Desktop, commit the changes and click Push origin.
+4. Cloudflare should deploy the new commit automatically.
+
+TEST BEFORE ANNOUNCING THE FORM
+- Open the live website and submit one test from Bespoke Studio.
+- Submit one test from Contact Us and one from a product enquiry.
+- Confirm that each creates a new row in the Website Enquiries tab.
+- If the row does not appear, check Apps Script > Executions and verify the deployed URL is the /exec URL.
+
+IMPORTANT
+- Apps Script Web App access is set to Anyone so public website visitors can submit without signing in. This makes the endpoint public; do not put confidential information in the sheet.
+- Google Apps Script quotas and Google account policies apply.
+- The website uses a no-cors request, so the browser cannot read a detailed server response. Always perform the test submissions and verify rows in the Sheet before relying on it for live customer leads.
+- No DNS changes are required for this integration.
