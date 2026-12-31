@@ -168,3 +168,7 @@ body.lightbox-open{overflow:hidden}
 .requirement-submit{width:100%;border:0;cursor:pointer}
 .requirement-basic{border:1px solid #8b8a7e;background:transparent;padding:12px;cursor:pointer;color:#252820;font:inherit}
 @media(max-width:560px){.requirement-modal{padding:10px}.requirement-panel{padding:27px 19px;max-height:95vh}.requirement-grid{grid-template-columns:1fr}}
+
+
+/* Enquiry form spam honeypot: hidden from visitors and assistive technology. */
+.form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}

@@ -1,34 +1,29 @@
-LAANIV — UPDATED WEBSITE PACKAGE
+LAANIV — EMAIL ENQUIRY WEBSITE UPDATE
 
-This package updates the website layout and content. It contains index.html, styles.css and script.js only; your image and product assets remain in your existing assets folder.
+FILES
+- index.html
+- styles.css
+- script.js
+
+WHAT CHANGED
+- Removed the complete “Our Craftsmanship” section and its Discover navigation item.
+- Bespoke Studio form now submits by email to info.laaniv@gmail.com.
+- Contact Us form now submits by email to info.laaniv@gmail.com.
+- Product enquiry form now submits by email to info.laaniv@gmail.com.
+- Removed WhatsApp-based form submission and replaced the Contact WhatsApp button with an email link.
+- Existing product catalogue, product image paths and other sections are retained.
 
 INSTALLATION
-1. Make a backup of your current index.html, styles.css and script.js.
-2. Extract this ZIP.
-3. Copy the three files into your existing Website folder and replace the old files.
-4. Keep your existing assets folder in place.
-5. Open index.html in Chrome and press Ctrl+F5 to refresh.
+1. Back up your current index.html, styles.css and script.js.
+2. Replace those three files in the root of your website repository with the files in this package.
+3. Commit and push the changes to the main branch in GitHub Desktop.
+4. Cloudflare should deploy the update automatically from GitHub.
 
-CHANGES MADE
-- Removed the Project Inspiration gallery, its heading, description and project cards/images from the page.
-- Removed the Journal / Project Stories section, including “Stories of spaces, craft and collaboration”.
-- Added a dedicated Trade & Projects section for designers, architects, hospitality, commercial, retailers, wholesale and international buyers.
-- Added a five-step buying journey.
-- Added Care & FAQs.
-- Added one consolidated Resources section (product specifications, care guidance and trade catalogue).
-- Added a Request a Sample section.
-- Retained the Our Craftsmanship section and its three process images.
-- Updated the Discover navigation links to the new sections.
-- Kept the existing product catalogue, bespoke configurator and contact section.
+IMPORTANT — EMAIL ACTIVATION REQUIRED
+The forms use FormSubmit (a third-party form relay) to deliver submissions to info.laaniv@gmail.com.
+On the first test submission, FormSubmit will send an activation/confirmation email to that inbox.
+Open that email and activate the endpoint. Until activation is completed, customer submissions will not be delivered.
+After activation, test each form and confirm the enquiry arrives in the inbox. Check Spam/Junk if necessary.
 
-ASSETS TO KEEP
-- assets/products_upload/
-- assets/craft/ (if present)
-- assets/Project Inspiration/09 - Craftsmanship and Installation/ (contains the three craftsmanship process images referenced by this version)
-- assets/hero-living-room.png
-- assets/laaniv-logo-horizontal.png
-
-The Project Inspiration gallery images are no longer displayed. The craftsmanship process images remain in use. Do not delete the craftsmanship image files until you have confirmed the three images load correctly.
-
-HOSTING
-This is a static website and can be hosted on Cloudflare Pages Free. Test the site on a temporary pages.dev address before connecting Laaniv.com. Do not change nameservers or DNS records until your existing domain email records (MX, SPF, DKIM and DMARC) have been checked and preserved.
+The optional reference file on the Bespoke form is sent as a form attachment. Do not upload sensitive personal information.
+FormSubmit is an external service; its availability, anti-spam checks and terms apply.

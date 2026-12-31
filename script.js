@@ -27,10 +27,10 @@ function openProduct(code){
   loadImage(document.getElementById("detailimg1"),code,1);
   loadImage(document.getElementById("detailimg2"),code,2);
   showGalleryImage(0);
-  const msg=encodeURIComponent(`Hello Laaniv, I would like to enquire about ${code} – ${p.title}.`);
-  document.getElementById("detailwa").href=`https://wa.me/9180902306055?text=${msg}`;
   document.getElementById("requirementDesign").textContent=`${code} · ${p.title}`;
   document.getElementById("requirementCollection").textContent=p.collection;
+  document.getElementById("requirementDesignField").value=`${code} – ${p.title}`;
+  document.getElementById("requirementCollectionField").value=p.collection;
   modal.classList.add("open");modal.setAttribute("aria-hidden","false");
 }
 const requirementModal=document.getElementById("requirementModal");
@@ -44,28 +44,6 @@ document.querySelectorAll("[data-requirement-close]").forEach(el=>el.addEventLis
   requirementModal.classList.remove("open");
   requirementModal.setAttribute("aria-hidden","true");
 }));
-document.getElementById("basicEnquiry").addEventListener("click",()=>{
-  const p=products.find(x=>x.code===currentGalleryCode);
-  const msg=encodeURIComponent(`Hello Laaniv, I would like to enquire about ${currentGalleryCode} – ${p.title}.`);
-  window.open(`https://wa.me/9180902306055?text=${msg}`,"_blank","noopener");
-});
-document.getElementById("requirementForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const p=products.find(x=>x.code===currentGalleryCode);
-  const d=new FormData(e.currentTarget);
-  const lines=[
-    "Hello Laaniv, I would like to enquire about the following rug:",
-    `Design: ${currentGalleryCode} – ${p.title}`,
-    `Collection: ${p.collection}`,
-    `Requirement type: ${d.get("requirementType")}`,
-    `Required size: ${d.get("size")}`,
-    `Quantity: ${d.get("quantity")}`,
-    `Preferred construction: ${d.get("construction") || "Need guidance"}`,
-    `Delivery location: ${d.get("location")}`,
-    d.get("notes") ? `Additional requirements: ${d.get("notes")}` : ""
-  ].filter(Boolean);
-  window.open(`https://wa.me/9180902306055?text=${encodeURIComponent(lines.join("\n"))}`,"_blank","noopener");
-});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape" && requirementModal.classList.contains("open")){
     requirementModal.classList.remove("open");
@@ -132,8 +110,8 @@ function updateConstruction(){let selected=document.querySelector('input[name="c
 document.querySelectorAll('input[name="construction"]').forEach(x=>x.addEventListener("change",updateConstruction));
 function formObject(form){return Object.fromEntries(new FormData(form).entries())}
 function formatBrief(data,title){let lines=[`LAANIV — ${title}`,""];for(const [k,v] of Object.entries(data)){if(v&&k!=="consent")lines.push(`${k.replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase())}: ${v}`)}return lines.join("\n")}
-document.getElementById("bespokeForm").addEventListener("submit",e=>{e.preventDefault();let data=formObject(e.currentTarget);let brief=formatBrief(data,"BESPOKE RUG REQUEST");let file=document.getElementById("referenceFile").files[0];if(file)brief+=`\n\nReference file selected: ${file.name}\n(I will attach this file separately.)`;let url=`https://wa.me/9180902306055?text=${encodeURIComponent(brief)}`;document.getElementById("bespokeStatus").textContent="Your bespoke brief is ready. WhatsApp will open in a new tab; review the message and press Send. Attach your reference file separately if selected.";window.open(url,"_blank","noopener");});
-document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();let d=formObject(e.currentTarget);let msg=formatBrief(d,"GENERAL ENQUIRY");let url=`https://wa.me/9180902306055?text=${encodeURIComponent(msg)}`;window.open(url,"_blank","noopener");document.getElementById("contactStatus").textContent="Your enquiry is prepared in WhatsApp. Review it and press Send to contact Laaniv.";});
+// Enquiry forms submit directly to the configured email form endpoint.
+// Native browser validation is retained; no WhatsApp redirect is used.
 
 
 // Compact Discover menu: works with mouse, keyboard and touch.
@@ -156,40 +134,3 @@ if(discoverTrigger&&discoverDropdown){
   }));
 }
 
-// Full-size image viewer for process, project and journal images.
-const lightbox=document.getElementById("imageLightbox");
-const lightboxImage=document.getElementById("lightboxImage");
-const lightboxCaption=document.getElementById("lightboxCaption");
-let zoomImages=[],zoomIndex=0;
-function openLightbox(img){
-  const scope=img.closest(".craftsmanship-section,.projects-section,.journal-section");
-  zoomImages=Array.from((scope||document).querySelectorAll(".craft-process img,.project-card img,.journal-card img")).filter(x=>x.complete&&x.naturalWidth>0);
-  zoomIndex=Math.max(0,zoomImages.indexOf(img));
-  showZoomImage();
-  lightbox.classList.add("open");lightbox.setAttribute("aria-hidden","false");
-  document.body.classList.add("lightbox-open");
-}
-function showZoomImage(){
-  const img=zoomImages[zoomIndex];if(!img)return;
-  lightboxImage.src=img.currentSrc||img.src;
-  lightboxImage.alt=img.alt||"Laaniv image";
-  lightboxCaption.textContent=img.alt||"";
-}
-function closeLightbox(){
-  lightbox.classList.remove("open");lightbox.setAttribute("aria-hidden","true");
-  document.body.classList.remove("lightbox-open");
-}
-document.querySelectorAll(".image-zoom img,.project-card img,.journal-card img").forEach(img=>{
-  img.addEventListener("click",()=>openLightbox(img));
-  img.addEventListener("keydown",e=>{if(e.key==="Enter")openLightbox(img)});
-});
-document.querySelector(".lightbox-close").addEventListener("click",closeLightbox);
-document.querySelector(".lightbox-prev").addEventListener("click",()=>{zoomIndex=(zoomIndex+zoomImages.length-1)%zoomImages.length;showZoomImage()});
-document.querySelector(".lightbox-next").addEventListener("click",()=>{zoomIndex=(zoomIndex+1)%zoomImages.length;showZoomImage()});
-lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox()});
-document.addEventListener("keydown",e=>{
-  if(!lightbox.classList.contains("open"))return;
-  if(e.key==="Escape")closeLightbox();
-  if(e.key==="ArrowLeft"){zoomIndex=(zoomIndex+zoomImages.length-1)%zoomImages.length;showZoomImage()}
-  if(e.key==="ArrowRight"){zoomIndex=(zoomIndex+1)%zoomImages.length;showZoomImage()}
-});

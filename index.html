@@ -29,7 +29,6 @@
       <div class="nav-dropdown">
         <button class="nav-drop-trigger" type="button" aria-expanded="false">Discover <span aria-hidden="true">⌄</span></button>
         <div class="nav-drop-menu">
-          <a href="#craftsmanship">Our Craftsmanship</a>
           <a href="#trade">Trade &amp; Projects</a>
           <a href="#journey">How to Order</a>
           <a href="#guidance">Care &amp; FAQs</a>
@@ -89,19 +88,6 @@
       <div class="craftvisual"><img src="assets/hero-living-room.png" alt="Laaniv rug in a considered interior"></div>
       <div><p class="eyebrow">MADE WITH MEANING</p><h2>Every thread<br>has a story.</h2><p>Our collections celebrate the artistry, knowledge and generations of experience behind India’s carpet-making communities. We connect thoughtful design with the people and places that bring it to life.</p><a class="under" href="#bespoke">Create a rug of your own ↗</a></div>
     </section>
-
-    <section class="craftsmanship-section" id="craftsmanship">
-      <div class="secthead">
-        <div><p class="eyebrow">FROM FIBRE TO FINISH</p><h2>Our Craftsmanship</h2>
-        <p class="muted">Three distinct constructions. Each shaped by skilled hands, considered materials and careful finishing.</p></div>
-      </div>
-      <div class="craftsmanship-grid">
-        <article class="craft-process"><button class="image-zoom" type="button" aria-label="View hand-knotted rug making process full size"><img src="assets/Project Inspiration/09 - Craftsmanship and Installation/Hand-Knotted Rug Making Process.png" alt="Hand-knotted rug making process" loading="lazy"><span>View full image ↗</span></button><div><p class="eyebrow">01 / HAND-KNOTTED</p><h3>Knotted, one by one.</h3><p>Individual knots are tied around the warp threads, row by row. The pile is trimmed and the surface finished to reveal the design and texture.</p></div></article>
-        <article class="craft-process"><button class="image-zoom" type="button" aria-label="View hand-tufted rug making process full size"><img src="assets/Project Inspiration/09 - Craftsmanship and Installation/The Making of a Hand-Tufted Rug.png" alt="Hand-tufted rug making process" loading="lazy"><span>View full image ↗</span></button><div><p class="eyebrow">02 / HAND-TUFTED</p><h3>Built through skilled tufting.</h3><p>Yarn is inserted through a stretched foundation using a tufting tool. The reverse is secured, then the pile is sheared and finished.</p></div></article>
-        <article class="craft-process"><button class="image-zoom" type="button" aria-label="View flatweave kilim rug making process full size"><img src="assets/Project Inspiration/09 - Craftsmanship and Installation/Making a Flatweave Kilim Rug.png" alt="Flatweave kilim rug making process" loading="lazy"><span>View full image ↗</span></button><div><p class="eyebrow">03 / FLATWEAVE</p><h3>Woven into structure.</h3><p>Warp and weft yarns interlace to create a reversible, low-profile textile. Pattern and colour are formed directly through the weave.</p></div></article>
-      </div>
-    </section>
-
 
     <section class="trade-section" id="trade">
       <div class="secthead"><div><p class="eyebrow">FOR THE DESIGN &amp; TRADE COMMUNITY</p><h2>Good spaces begin<br>with considered details.</h2>
@@ -165,7 +151,10 @@
       </div>
       <div class="configurator">
         <div class="form-heading"><span>LAANIV BESPOKE STUDIO</span><span>REQUEST 01 / 03</span></div>
-        <form id="bespokeForm">
+        <form id="bespokeForm" action="https://formsubmit.co/info.laaniv@gmail.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="New Laaniv Bespoke Rug Enquiry">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="form-honeypot" aria-hidden="true">
           <h3>01. Your project</h3>
           <div class="formgrid">
             <label>Full name *<input name="name" required placeholder="Your name"></label>
@@ -209,11 +198,11 @@
               <label>Desired delivery date<input name="deadline" type="date"></label>
             </div>
             <label class="wide">Additional instructions<textarea name="notes" rows="4" placeholder="Share motif details, colour references, installation requirements, care needs or anything else we should know."></textarea></label>
-            <label class="upload">Reference artwork / inspiration (optional)<input type="file" id="referenceFile" accept=".jpg,.jpeg,.png,.pdf,.webp"><small>File is not uploaded automatically. You can attach it after opening WhatsApp or email.</small></label>
+            <label class="upload">Reference artwork / inspiration (optional)<input type="file" id="referenceFile" name="attachment" accept=".jpg,.jpeg,.png,.pdf,.webp"><small>Optional reference file. It will be included with your email enquiry.</small></label>
           </div>
           <label class="consent"><input type="checkbox" required> I confirm these are preliminary requirements and understand that final specifications, feasibility, price and lead time will be confirmed by Laaniv.</label>
           <button class="btn gold submit" type="submit">Send bespoke rug brief&nbsp; →</button>
-          <p class="form-foot">Your brief will open as a prepared WhatsApp message. You can review it before sending.</p>
+          <p class="form-foot">Your enquiry will be emailed securely to Laaniv. We will respond using the contact details you provide.</p>
           <div id="bespokeStatus" class="status" role="status"></div>
         </form>
       </div>
@@ -228,9 +217,12 @@
           <span>START A CONVERSATION</span>
           <a href="tel:+9180902306055">+91 8090236055</a>
           <a href="mailto:info.laaniv@gmail.com">info.laaniv@gmail.com</a>
-          <a class="btn dark" href="https://wa.me/9180902306055" target="_blank" rel="noopener">WhatsApp Laaniv ↗</a>
+          <a class="btn dark" href="mailto:info.laaniv@gmail.com?subject=Laaniv%20Enquiry">Email Laaniv ↗</a>
         </div>
-        <form id="contactForm" class="contact-form">
+        <form id="contactForm" class="contact-form" action="https://formsubmit.co/info.laaniv@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Laaniv Website Contact Enquiry">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="form-honeypot" aria-hidden="true">
           <div class="formgrid">
             <label>Name *<input name="name" required></label><label>Email *<input name="email" type="email" required></label>
             <label>Phone<input name="phone"></label><label>Enquiry type<select name="type"><option>Product enquiry</option><option>Bespoke rug</option><option>Trade / wholesale</option><option>Interior designer / project</option><option>Export enquiry</option><option>Other</option></select></label>
@@ -245,7 +237,7 @@
 
   <footer><div class="footerbrand">Laaniv<small>CARPETS &amp; RUGS</small></div><span>Crafted in India. Made to live with.</span><div><a href="#collections">Collections</a><a href="#trade">Projects</a><a href="#journal">Journal</a><a href="#bespoke">Bespoke</a><a href="#contact">Contact</a></div><small>© <span id="year"></span> Laaniv. All rights reserved.</small></footer>
 
-  <div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><div class="panel"><button class="x" data-close aria-label="Close">×</button><div class="detailgallery"><button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Previous product image">‹</button><img id="detailimg1" alt="Product image 1"><img id="detailimg2" alt="Product image 2"><button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Next product image">›</button><div class="gallery-count" id="galleryCount">1 / 2</div></div><div class="detail"><p class="eyebrow" id="detailcat"></p><h2 id="detailtitle"></h2><p id="detaildesc"></p><p id="detailcode"></p><a class="btn dark" id="detailwa" target="_blank" rel="noopener">Enquire about this design ↗</a></div></div></div>
+  <div class="modal" id="modal" aria-hidden="true"><div class="shade" data-close></div><div class="panel"><button class="x" data-close aria-label="Close">×</button><div class="detailgallery"><button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Previous product image">‹</button><img id="detailimg1" alt="Product image 1"><img id="detailimg2" alt="Product image 2"><button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Next product image">›</button><div class="gallery-count" id="galleryCount">1 / 2</div></div><div class="detail"><p class="eyebrow" id="detailcat"></p><h2 id="detailtitle"></h2><p id="detaildesc"></p><p id="detailcode"></p><a class="btn dark" id="detailwa">Enquire about this design ↗</a></div></div></div>
 
   <div class="requirement-modal" id="requirementModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="requirementTitle">
     <div class="requirement-shade" data-requirement-close></div>
@@ -255,7 +247,12 @@
       <h2 id="requirementTitle">Share Your Requirement</h2>
       <p class="requirement-intro">Tell us a few details so we can guide you with the right options and quotation.</p>
       <div class="requirement-design"><strong id="requirementDesign"></strong><span id="requirementCollection"></span></div>
-      <form id="requirementForm">
+      <form id="requirementForm" action="https://formsubmit.co/info.laaniv@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Laaniv Product Enquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="design" id="requirementDesignField">
+        <input type="hidden" name="collection" id="requirementCollectionField">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="form-honeypot" aria-hidden="true">
         <label>Requirement type *
           <select name="requirementType" required><option value="">Select requirement</option><option>Personal use</option><option>Interior project</option><option>Hotel / Commercial</option><option>Wholesale / Retail</option><option>International buyer</option></select>
         </label>
@@ -266,19 +263,12 @@
         </div>
         <label>Delivery location *<input name="location" placeholder="City, country" required></label>
         <label>Additional requirements <textarea name="notes" rows="3" placeholder="Exact dimensions, colour preferences, project timeline or anything else (optional)"></textarea></label>
-        <button class="btn dark requirement-submit" type="submit">Send Requirement on WhatsApp ↗</button>
-        <button class="requirement-basic" id="basicEnquiry" type="button">Continue with Basic Enquiry</button>
+        <button class="btn dark requirement-submit" type="submit">Send Product Enquiry by Email →</button>
+        
       </form>
     </div>
   </div>
 
-  <div class="image-lightbox" id="imageLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Expanded image">
-    <button class="lightbox-close" type="button" aria-label="Close image">×</button>
-    <button class="lightbox-prev" type="button" aria-label="Previous image">‹</button>
-    <img id="lightboxImage" alt="">
-    <button class="lightbox-next" type="button" aria-label="Next image">›</button>
-    <p id="lightboxCaption"></p>
-  </div>
   <script src="script.js"></script>
 </body>
 </html>
