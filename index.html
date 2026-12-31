@@ -244,18 +244,32 @@
       <form id="requirementForm">
         <input type="hidden" name="design" id="requirementDesignField">
         <input type="hidden" name="collection" id="requirementCollectionField">
-        <label>Requirement type *
-          <select name="requirementType" required><option value="">Select requirement</option><option>Personal use</option><option>Interior project</option><option>Hotel / Commercial</option><option>Wholesale / Retail</option><option>International buyer</option></select>
+
+        <p class="eyebrow">YOUR CONTACT DETAILS</p>
+        <label>Full name *
+          <input type="text" name="name" autocomplete="name" placeholder="Enter your full name" required>
         </label>
-        <fieldset><legend>Required size *</legend><label class="choice"><input type="radio" name="size" value="Standard size" required> Standard size</label><label class="choice"><input type="radio" name="size" value="Custom size"> Custom size</label><label class="choice"><input type="radio" name="size" value="Not sure yet"> Not sure yet</label></fieldset>
+        <div class="requirement-grid">
+          <label>Email address *
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label>Phone / WhatsApp *
+            <input type="tel" name="phone" autocomplete="tel" placeholder="+91..." required>
+          </label>
+        </div>
+
+        <p class="eyebrow">YOUR REQUIREMENTS</p>
+        <label>Requirement type *
+          <select name="requirement_type" required><option value="">Select requirement</option><option>Personal use</option><option>Interior project</option><option>Hotel / Commercial</option><option>Wholesale / Retail</option><option>International buyer</option></select>
+        </label>
+        <fieldset><legend>Required size *</legend><label class="choice"><input type="radio" name="required_size" value="Standard size" required> Standard size</label><label class="choice"><input type="radio" name="required_size" value="Custom size"> Custom size</label><label class="choice"><input type="radio" name="required_size" value="Not sure yet"> Not sure yet</label></fieldset>
         <div class="requirement-grid">
           <label>Quantity *<select name="quantity" required><option value="">Select quantity</option><option>1 rug</option><option>2–5 rugs</option><option>6–20 rugs</option><option>21–50 rugs</option><option>More than 50 rugs</option></select></label>
-          <label>Preferred construction<select name="construction"><option>Need guidance</option><option>Hand-tufted</option><option>Hand-knotted</option><option>Flatweave / Kilim</option><option>Open to options</option></select></label>
+          <label>Preferred construction<select name="preferred_construction"><option>Need guidance</option><option>Hand-tufted</option><option>Hand-knotted</option><option>Flatweave / Kilim</option><option>Open to options</option></select></label>
         </div>
-        <label>Delivery location *<input name="location" placeholder="City, country" required></label>
-        <label>Additional requirements <textarea name="notes" rows="3" placeholder="Exact dimensions, colour preferences, project timeline or anything else (optional)"></textarea></label>
+        <label>Delivery location *<input type="text" name="delivery_location" autocomplete="shipping country" placeholder="City, country" required></label>
+        <label>Additional requirements <textarea name="additional_requirements" rows="3" placeholder="Exact dimensions, colour preferences, project timeline or anything else (optional)"></textarea></label>
         <button class="btn dark requirement-submit" type="submit">Submit Product Enquiry →</button>
-        
       </form>
     </div>
   </div>
